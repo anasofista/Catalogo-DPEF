@@ -1,0 +1,943 @@
+<!doctype html>
+<html lang='es'>
+<head>
+<meta charset='utf-8'/>
+<meta name='viewport' content='width=device-width, initial-scale=1'/>
+<title>Productos DPEF · Catálogo + Mapa</title>
+<style>
+:root{--cyan:#009DFC;--navy:#032F81;--orange:#FE5000;--bg:#F7F9FC;--text:#0B0F14;--muted:#6b7280;--card:#fff;--border:rgba(3,47,129,.14);--shadow:0 10px 30px rgba(3,47,129,.10);--radius:16px;--sans:ui-sans-serif,system-ui,-apple-system, Segoe UI, Roboto, Helvetica, Arial;--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono','Courier New',monospace}
+*{box-sizing:border-box}body{margin:0;font-family:var(--sans);color:var(--text);background:linear-gradient(180deg, rgba(0,157,252,.08), rgba(255,255,255,0) 260px), var(--bg)}.container{max-width:1240px;margin:0 auto;padding:0 22px}header{padding:26px 0 18px}.brandbar{display:flex;gap:10px;align-items:center}.swatch{height:12px;width:44px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}.swatch.c1{background:var(--cyan)}.swatch.c2{background:var(--navy)}.swatch.c3{background:var(--orange)}h1{margin:12px 0 8px;font-size:clamp(22px,3vw,32px);letter-spacing:-.02em}.subtitle{color:var(--muted);margin:0 0 12px;white-space:pre-line}
+.tabs{margin-top:12px}.tabs input{position:absolute;left:-9999px}.tab-labels{display:flex;gap:10px;flex-wrap:wrap}.tab-labels label{cursor:pointer;user-select:none;padding:10px 12px;border-radius:999px;border:1px solid var(--border);background:#fff;box-shadow:var(--shadow);font-weight:800;font-size:13px;color:var(--navy)}#tab1:checked ~ .tab-labels label[for='tab1'],#tab2:checked ~ .tab-labels label[for='tab2']{background:linear-gradient(90deg, rgba(0,157,252,.12), rgba(3,47,129,.10), rgba(254,80,0,.12))}.tab-panels{margin-top:14px}.panel{display:none}#tab1:checked ~ .tab-panels #panel1{display:block}#tab2:checked ~ .tab-panels #panel2{display:block}
+.section{margin-top:18px}.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:10px 0}.section-head h2{margin:0;font-size:20px;letter-spacing:-.01em}.section-head .under{font-size:12px;color:var(--muted);margin-top:4px}.section-head .count{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 14px 12px;position:relative;overflow:hidden}.card::before{content:'';position:absolute;inset:0;height:6px;background:linear-gradient(90deg,var(--cyan),var(--navy),var(--orange))}.card h3{margin:10px 0 8px;font-size:15px;line-height:1.2}.meta{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}.badge{display:inline-flex;align-items:center;gap:6px;padding:6px 8px;border-radius:999px;border:1px solid rgba(3,47,129,.14);font-size:11px;color:var(--muted);background:rgba(0,157,252,.06)}.badge.orange{background:rgba(254,80,0,.08);border-color:rgba(254,80,0,.25)}.badge.navy{background:rgba(3,47,129,.06)}.kv{margin-top:10px;display:grid;grid-template-columns:100px 1fr;gap:6px 10px}.kv .k{color:var(--muted);font-size:12px}.kv .v{color:var(--text);font-size:12px}.small{font-size:11px;color:var(--muted)}.actions{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px}
+.map-wrap{background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px}
+.note{color:var(--muted);font-size:12px;margin:10px 0 0}
+.glossary{margin:18px 0 10px;padding:14px;border:1px solid var(--border);border-radius:14px;background:#fff;box-shadow:var(--shadow)}
+.glossary h3{margin:0 0 8px;font-size:14px;color:var(--navy)}
+.glossary ul{margin:0;padding-left:18px;font-size:12.5px;color:#26303d}
+.glossary li{margin:6px 0}
+
+/* ====== Filtros Catálogo (DPEF) ====== */
+.filterbar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:6px 0 14px}
+.filterbar .field{display:flex;flex-direction:column;gap:6px}
+.filterbar label{font-size:12px;color:var(--muted)}
+.filterbar input[type="text"], .filterbar select{appearance:none;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:#fff;min-width:200px;box-shadow:var(--shadow);font-size:13px}
+.filterbar .controls{display:flex;gap:10px;margin-left:auto}
+.filterbar .btn{cursor:pointer;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:#fff;box-shadow:var(--shadow);font-weight:700;font-size:12px;color:var(--navy)}
+.filterbar .btn.primary{background:linear-gradient(90deg, rgba(0,157,252,.12), rgba(3,47,129,.10), rgba(254,80,0,.12))}
+.results-info{display:flex;align-items:center;gap:10px;margin:2px 0 10px;color:var(--muted);font-size:12px}
+.badge.kpill{background:rgba(3,47,129,.06);border:1px solid rgba(3,47,129,.14);padding:5px 8px;border-radius:999px;font-size:11px}
+.highlight{background:linear-gradient(120deg, rgba(0,157,252,.25), rgba(0,157,252,.05));border-radius:3px}
+.section.hidden-by-filter{display:none}
+
+</style>
+</head>
+<body>
+<div class='container'>
+  <header>
+    <div class='brandbar' aria-hidden='true'>
+      <span class='swatch c1'></span><span class='swatch c2'></span><span class='swatch c3'></span>
+      <span class='small'>Paleta aplicada (cyan · navy · orange)</span>
+    </div>
+    <h1>Productos DPEF · Catálogo + Mapa</h1>
+    <p class='subtitle'>Catálogo de productos de la Dirección de Planeación y Evaluación Financiera (DPEF): para cada producto se muestra su macroproceso/proceso dueño, líder (dueño), backup/apoyo, cliente, frecuencia e insumos (inputs).</p>
+
+    <div class='tabs'>
+      <input type='radio' id='tab1' name='tabs' checked>
+      <input type='radio' id='tab2' name='tabs'>
+      <div class='tab-labels'>
+        <label for='tab1'>📚 Catálogo</label>
+        <label for='tab2'>🗺️ Mapa</label>
+      </div>
+      <div class='tab-panels'>
+        <div class='panel' id='panel1'>
+  <div class="filterbar" id="filterbar">
+    <div class="field">
+      <label for="q">Buscar</label>
+      <input type="text" id="q" placeholder="Producto, dueño, cliente, país, insumo...">
+    </div>
+    <div class="field">
+      <label for="macro">Macroproceso</label>
+      <select id="macro"><option value="">Todos</option></select>
+    </div>
+    <div class="field">
+      <label for="owner">Dueño</label>
+      <select id="owner"><option value="">Todos</option></select>
+    </div>
+    <div class="field">
+      <label for="client">Cliente</label>
+      <select id="client"><option value="">Todos</option></select>
+    </div>
+    <div class="field">
+      <label for="freq">Frecuencia</label>
+      <select id="freq"><option value="">Todas</option></select>
+    </div>
+    <div class="field">
+      <label for="country">Filial/País</label>
+      <select id="country"><option value="">Todos</option></select>
+    </div>
+    <div class="controls">
+      <button class="btn primary" id="clearFilters" type="button">Limpiar filtros</button>
+      <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)">
+        <input type="checkbox" id="hideEmptySections" checked> Ocultar secciones vacías
+      </label>
+    </div>
+  </div>
+  <div class="results-info"><span id="resultCount"></span></div>
+
+          
+    <section class='section'>
+      <div class='section-head'>
+        <div>
+          <h2>Análisis de riesgo EAR</h2>
+          <div class='under'>Negocios/Procesos incluidos: —</div>
+        </div>
+        <div class='count'>1 productos</div>
+      </div>
+      <div class='cards'>
+        <div class='card'>
+          <h3>EaR</h3>
+          <div class='meta'><span class='badge'>OK</span><span class='badge navy'>Análisis de riesgo EAR</span></div>
+          <div class='kv'>
+            <div class='k'>Dueño</div><div class='v'>Kelly Maradei</div>
+            <div class='k'>Backup</div><div class='v'>Daniel Toro</div>
+            <div class='k'>Cliente</div><div class='v'>DPEF, DRF, VPFC y otros clientes externos</div>
+            <div class='k'>Frecuencia</div><div class='v'>2 o 3 veces al año</div>
+            
+          </div>
+          <div class='actions'><div class='small'>Input: Modelos financieros filiales + @RISK + Esc macro + Distribuciones de probabilidad</div></div>
+        </div>
+        </div>
+    </section>
+    
+
+    <section class='section'>
+      <div class='section-head'>
+        <div>
+          <h2>CAPEX</h2>
+          <div class='under'>Negocios/Procesos incluidos: —</div>
+        </div>
+        <div class='count'>1 productos</div>
+      </div>
+      <div class='cards'>
+        <div class='card'>
+          <h3>Capex (histórico y proyectado)</h3>
+          <div class='meta'><span class='badge'>OK</span><span class='badge navy'>CAPEX</span></div>
+          <div class='kv'>
+            <div class='k'>Dueño</div><div class='v'>Sebastián González</div>
+            <div class='k'>Backup</div><div class='v'>Luis Rivera</div>
+            <div class='k'>Cliente</div><div class='v'>RI, Inversionistas externos, DPEF, VPF</div>
+            <div class='k'>Frecuencia</div><div class='v'>4 veces al año</div>
+            
+          </div>
+          <div class='actions'><div class='small'>Input: PFC+M proy ISA</div></div>
+        </div>
+        </div>
+    </section>
+    
+
+    <section class='section'>
+      <div class='section-head'>
+        <div>
+          <h2>Escenario Macro</h2>
+          <div class='under'>Negocios/Procesos incluidos: —</div>
+        </div>
+        <div class='count'>1 productos</div>
+      </div>
+      <div class='cards'>
+        <div class='card'>
+          <h3>Esc Macro</h3>
+          <div class='meta'><span class='badge'>OK</span><span class='badge navy'>Escenario Macro</span></div>
+          <div class='kv'>
+            <div class='k'>Dueño</div><div class='v'>Daniel Toro</div>
+            <div class='k'>Backup</div><div class='v'>Kelly Maradei, Maryori González, Nicolás González</div>
+            <div class='k'>Cliente</div><div class='v'>Todo el Grupo</div>
+            <div class='k'>Frecuencia</div><div class='v'>mínimo 3 veces al año</div>
+            
+          </div>
+          <div class='actions'><div class='small'>Input: Latin focus+ bloomberg+estudios económicos de bancos+modelos internos de proyecciones de variables</div></div>
+        </div>
+        </div>
+    </section>
+    
+
+    <section class='section'>
+      <div class='section-head'>
+        <div>
+          <h2>Evaluaciones Ex Post</h2>
+          <div class='under'>Negocios/Procesos incluidos: De UPMEs, De empresas, De proyectos (consolidación)</div>
+        </div>
+        <div class='count'>2 productos</div>
+      </div>
+      <div class='cards'>
+        <div class='card'>
+          <h3>Ex post de empresas</h3>
+          <div class='meta'><span class='badge'>OK</span><span class='badge navy'>Evaluaciones Ex Post</span></div>
+          <div class='kv'>
+            <div class='k'>Dueño</div><div class='v'>Nicolás González, Sebastián González</div>
+            <div class='k'>Backup</div><div class='v'>Maryori González</div>
+            <div class='k'>Cliente</div><div class='v'>DPED, VPF, VPTE, presidencia y JD</div>
+            <div class='k'>Frecuencia</div><div class='v'>A demanda </div>
+            <div class='k'>Filial/País</div><div class='v'>Colombia, Varios</div>
+          </div>
+          <div class='actions'><div class='small'>Input: Modelos financieros filiales + esc macro + Wacc</div></div>
+        </div>
+        
+        <div class='card'>
+          <h3>Ex post de proyectos</h3>
+          <div class='meta'><span class='badge'>OK</span><span class='badge navy'>Evaluaciones Ex Post</span></div>
+          <div class='kv'>
+            <div class='k'>Dueño</div><div class='v'>Nicolás González, Sebastián González</div>
+            <div class='k'>Backup</div><div class='v'>Maryori González</div>
+            <div class='k'>Cliente</div><div class='v'>DPED, VPF, VPTE, presidencia y JD</div>
+            <div class='k'>Frecuencia</div><div class='v'>A demanda </div>
+            <div class='k'>Filial/País</div><div class='v'>Colombia, Varios</div>
+          </div>
+          <div class='actions'><div class='small'>Input: Modelos financieros de proyectos (Nuevos negocios) + esc macro + Wacc</div></div>
+        </div>
+        </div>
+    </section>
+    
+
+    <section class='section'>
+      <div class='section-head'>
+        <div>
+          <h2>Flujo de caja - Indicadores de liquidez</h2>
+          <div class='under'>Negocios/Procesos incluidos: —</div>
+        </div>
+        <div class='count'>1 productos</div>
+      </div>
+      <div class='cards'>
+        <div class='card'>
+          <h3>Flujo de caja operativo</h3>
+          <div class='meta'><span class='badge'>OK</span><span class='badge navy'>Flujo de caja - Indicadores de liquidez</span></div>
+          <div class='kv'>
+            <div class='k'>Dueño</div><div class='v'>Daniel Rodríguez</div>
+            <div class='k'>Backup</div><div class='v'>Maryori González</div>
+            <div class='k'>Cliente</div><div class='v'>DPEF, VPF, VPE e Instituciones externas</div>
+            <div class='k'>Frecuencia</div><div class='v'>A demanda</div>
+            
+          </div>
+          <div class='actions'><div class='small'>Input: Consolidado</div></div>
+        </div>
+        </div>
+    </section>
+    
+
+    <section class='section'>
+      <div class='section-head'>
+        <div>
+          <h2>Ind. fros compensación variable</h2>
+          <div class='under'>Negocios/Procesos incluidos: —</div>
+        </div>
+        <div class='count'>1 productos</div>
+      </div>
+      <div class='cards'>
+        <div class='card'>
+          <h3>Cálculo y evaluación de indicadores</h3>
+          <div class='meta'><span class='badge'>OK</span><span class='badge navy'>Ind. fros compensación variable</span></div>
+          <div class='kv'>
+            <div class='k'>Dueño</div><div class='v'>Juan Pablo Muñoz</div>
+            <div class='k'>Backup</div><div class='v'>Daniel Toro</div>
+            <div class='k'>Cliente</div><div class='v'>VPE, VPF y Dirección de contabilidad y costos</div>
+            <div class='k'>Frecuencia</div><div class='v'>1 vez al año</div>
+            
+          </div>
+          <div class='actions'><div class='small'>Input: Presupuesto Consolidado.BPC</div></div>
+        </div>
+        </div>
+    </section>
+    
+
+    <section class='section'>
+      <div class='section-head'>
+        <div>
+          <h2>Modelo de proyecciones ISA</h2>
+          <div class='under'>Negocios/Procesos incluidos: —</div>
+        </div>
+        <div class='count'>1 productos</div>
+      </div>
+      <div class='cards'>
+        <div class='card'>
+          <h3>Modelo proyecciones de ISA (M proy ISA)</h3>
+          <div class='meta'><span class='badge'>OK</span><span class='badge navy'>Modelo de proyecciones ISA</span></div>
+          <div class='kv'>
+            <div class='k'>Dueño</div><div class='v'>Maria Isabel Acosta</div>
+            <div class='k'>Backup</div><div class='v'>Luis Rivera</div>
+            <div class='k'>Cliente</div><div class='v'>DPEF (JD y VPF)</div>
+            <div class='k'>Frecuencia</div><div class='v'>Mensual</div>
+            <div class='k'>Filial/País</div><div class='v'>Varios</div>
+          </div>
+          <div class='actions'><div class='small'>Input: (Información de ingresos + gastos+ deuda+ capex+ renta) proviene de diferentes áreas de ISA + información real de SAP</div></div>
+        </div>
+        </div>
+    </section>
+    
+
+    <section class='section'>
+      <div class='section-head'>
+        <div>
+          <h2>Modelo de proyecciones consolidado</h2>
+          <div class='under'>Negocios/Procesos incluidos: Actualización y consolidación (Excel), Digitalización</div>
+        </div>
+        <div class='count'>3 productos</div>
+      </div>
+      <div class='cards'>
+        <div class='card'>
+          <h3>Modelo de proyecciones consolidado (consolidado)</h3>
+          <div class='meta'><span class='badge'>OK</span><span class='badge navy'>Modelo de proyecciones consolidado</span></div>
+          <div class='kv'>
+            <div class='k'>Dueño</div><div class='v'>Luis Rivera</div>
+            <div class='k'>Backup</div><div class='v'>Daniel Toro, Estudiante en práctica, Luis Rivera</div>
+            <div class='k'>Cliente</div><div class='v'>DPEF (JD y VPF)</div>
+            <div class='k'>Frecuencia</div><div class='v'>Mensual</div>
+            <div class='k'>Filial/País</div><div class='v'>Varios</div>
+          </div>
+          <div class='actions'><div class='small'>Input: PFC + M Proy ISA</div></div>
+        </div>
+        
+        <div class='card'>
+          <h3>Presupuesto consolidado en BPC</h3>
+          <div class='meta'><span class='badge'>OK</span><span class='badge navy'>Modelo de proyecciones consolidado</span></div>
+          <div class='kv'>
+            <div class='k'>Dueño</div><div class='v'>Luis Rivera</div>
+            <div class='k'>Backup</div><div class='v'>Andrés Castrillón</div>
+            <div class='k'>Cliente</div><div class='v'>JD y VPF</div>
+            <div class='k'>Frecuencia</div><div class='v'>1 vez al año</div>
+            <div class='k'>Filial/País</div><div class='v'>Varios</div>
+          </div>
+          <div class='actions'><div class='small'>Input: Información de presupuesto individual Filiales en BPC+Modelo financiero filiales en Excel + Esc Macro</div></div>
+        </div>
+        
+        <div class='card'>
+          <h3>Seguimiento gasto AOM Consolidado y por empresas</h3>
+          <div class='meta'><span class='badge'>OK</span><span class='badge navy'>Modelo de proyecciones consolidado</span></div>
+          <div class='kv'>
+            <div class='k'>Dueño</div><div class='v'>Luis Rivera</div>
+            <div class='k'>Backup</div><div class='v'>Daniel Toro, Estudiante en práctica, Luis Rivera</div>
+            <div class='k'>Cliente</div><div class='v'>DPEF, JD y áreas corporativas</div>
+            <div class='k'>Frecuencia</div><div class='v'>Mensual</div>
+            <div class='k'>Filial/País</div><div class='v'>Varios</div>
+          </div>
+          <div class='actions'><div class='small'>Input: pfc + consolidado + M proy ISA + modelos financieros filiales</div></div>
+        </div>
+        </div>
+    </section>
+    
+
+    <section class='section'>
+      <div class='section-head'>
+        <div>
+          <h2>Plan Financiero</h2>
+          <div class='under'>Negocios/Procesos incluidos: Consolidación BPC, Consolidación y PPT, Lineamientos, Validación / Coordinación</div>
+        </div>
+        <div class='count'>1 productos</div>
+      </div>
+      <div class='cards'>
+        <div class='card'>
+          <h3>Plan financiero consolidado (PFC)</h3>
+          <div class='meta'><span class='badge'>OK</span><span class='badge navy'>Plan Financiero</span></div>
+          <div class='kv'>
+            <div class='k'>Dueño</div><div class='v'>Luis Rivera</div>
+            <div class='k'>Backup</div><div class='v'>Andrés Castrillón, Juan Pablo Muñoz, Luis Rivera</div>
+            <div class='k'>Cliente</div><div class='v'>JD y VPF (otras solicitudes VPE, VPTE, VPCDN, etc.)</div>
+            <div class='k'>Frecuencia</div><div class='v'>2 veces al año</div>
+            <div class='k'>Filial/País</div><div class='v'>Varios</div>
+          </div>
+          <div class='actions'><div class='small'>Input: Modelos financieros filiales + m proy ISA</div></div>
+        </div>
+        </div>
+    </section>
+    
+
+    <section class='section'>
+      <div class='section-head'>
+        <div>
+          <h2>Propuesta distribución dividendos</h2>
+          <div class='under'>Negocios/Procesos incluidos: —</div>
+        </div>
+        <div class='count'>1 productos</div>
+      </div>
+      <div class='cards'>
+        <div class='card'>
+          <h3>Propuesta de reparto de dividendos</h3>
+          <div class='meta'><span class='badge'>OK</span><span class='badge navy'>Propuesta distribución dividendos</span></div>
+          <div class='kv'>
+            <div class='k'>Dueño</div><div class='v'>Daniel Toro</div>
+            <div class='k'>Backup</div><div class='v'>Daniel Rodríguez</div>
+            <div class='k'>Cliente</div><div class='v'>VPF, Presidencia, JD y asamblea</div>
+            <div class='k'>Frecuencia</div><div class='v'>1 vez al año</div>
+            
+          </div>
+          <div class='actions'><div class='small'>Input: pfc + consolidado + M proy ISA</div></div>
+        </div>
+        </div>
+    </section>
+    
+
+    <section class='section'>
+      <div class='section-head'>
+        <div>
+          <h2>Rolling Forecast</h2>
+          <div class='under'>Negocios/Procesos incluidos: Consolidación BPC, Validación / Coordinación</div>
+        </div>
+        <div class='count'>2 productos</div>
+      </div>
+      <div class='cards'>
+        <div class='card'>
+          <h3>Rolling forecast Excel</h3>
+          <div class='meta'><span class='badge'>OK</span><span class='badge navy'>Rolling Forecast</span></div>
+          <div class='kv'>
+            <div class='k'>Dueño</div><div class='v'>Andrés Castrillón, Luis Rivera</div>
+            <div class='k'>Backup</div><div class='v'>Juan Pablo Muñoz</div>
+            <div class='k'>Cliente</div><div class='v'>JD y VPF</div>
+            <div class='k'>Frecuencia</div><div class='v'>2 veces al año</div>
+            <div class='k'>Filial/País</div><div class='v'>Varios</div>
+          </div>
+          <div class='actions'><div class='small'>Input: Modelos financieros filiales + consolidado + pfc+ m proy ISA</div></div>
+        </div>
+        
+        <div class='card'>
+          <h3>Rolling forecast en BPC</h3>
+          <div class='meta'><span class='badge'>OK</span><span class='badge navy'>Rolling Forecast</span></div>
+          <div class='kv'>
+            <div class='k'>Dueño</div><div class='v'>Andrés Castrillón, Luis Rivera</div>
+            <div class='k'>Backup</div><div class='v'>Juan Pablo Muñoz</div>
+            <div class='k'>Cliente</div><div class='v'>JD y VPF</div>
+            <div class='k'>Frecuencia</div><div class='v'>2 veces al año</div>
+            <div class='k'>Filial/País</div><div class='v'>Varios</div>
+          </div>
+          <div class='actions'><div class='small'>Input: PFC.BPC en Excel + Esc Macro</div></div>
+        </div>
+        </div>
+    </section>
+    
+
+    <section class='section'>
+      <div class='section-head'>
+        <div>
+          <h2>SOX (Presupuesto)</h2>
+          <div class='under'>Negocios/Procesos incluidos: —</div>
+        </div>
+        <div class='count'>1 productos</div>
+      </div>
+      <div class='cards'>
+        <div class='card'>
+          <h3>Presupuesto individual ISA en BPC</h3>
+          <div class='meta'><span class='badge'>OK</span><span class='badge navy'>SOX (Presupuesto)</span></div>
+          <div class='kv'>
+            <div class='k'>Dueño</div><div class='v'>Maria Isabel Acosta</div>
+            <div class='k'>Backup</div><div class='v'>Andrés Castrillón</div>
+            <div class='k'>Cliente</div><div class='v'>JD y VPF</div>
+            <div class='k'>Frecuencia</div><div class='v'>1 vez al año</div>
+            
+          </div>
+          <div class='actions'><div class='small'>Input: Información de presupuesto de cada área de ISA en BPC</div></div>
+        </div>
+        </div>
+    </section>
+    
+
+    <section class='section'>
+      <div class='section-head'>
+        <div>
+          <h2>Seguimiento financiero filiales</h2>
+          <div class='under'>Negocios/Procesos incluidos: Energía, Telecomunicaciones, Varios, Vías</div>
+        </div>
+        <div class='count'>1 productos</div>
+      </div>
+      <div class='cards'>
+        <div class='card'>
+          <h3>Seguimiento financiero filiales</h3>
+          <div class='meta'><span class='badge'>OK</span><span class='badge navy'>Seguimiento financiero filiales</span></div>
+          <div class='kv'>
+            <div class='k'>Dueño</div><div class='v'>Daniel Rodríguez, Daniel Toro, Juan Pablo Muñoz, Kelly Maradei, Luis Rivera, Maria Isabel Acosta, Maryori González, Nicolás González, Sebastián González, Valentina Cataño</div>
+            <div class='k'>Backup</div><div class='v'>Andrés Castrillón, Daniel Rodríguez, Daniel Toro, Juan Pablo Muñoz, Luis Rivera, Maryori González, Nicolás González, Sebastián González</div>
+            <div class='k'>Cliente</div><div class='v'>VPF</div>
+            <div class='k'>Frecuencia</div><div class='v'>Previo a la junta directiva</div>
+            <div class='k'>Filial/País</div><div class='v'>Bermudas, Bolivia, Brasil, Chile, Colombia, Colombia-Panamá, EEUU, Perú, Varios</div>
+          </div>
+          <div class='actions'><div class='small'>Input: Información de JD y concejos de cada filial (Documentos, PDFs y PPT)</div></div>
+        </div>
+        </div>
+    </section>
+    
+
+    <section class='section'>
+      <div class='section-head'>
+        <div>
+          <h2>Valoración / Deterioro (Incluye coordinación temas SOX)</h2>
+          <div class='under'>Negocios/Procesos incluidos: —</div>
+        </div>
+        <div class='count'>1 productos</div>
+      </div>
+      <div class='cards'>
+        <div class='card'>
+          <h3>Valoración ISA</h3>
+          <div class='meta'><span class='badge'>OK</span><span class='badge navy'>Valoración / Deterioro (Incluye coordinación temas SOX)</span></div>
+          <div class='kv'>
+            <div class='k'>Dueño</div><div class='v'>Maryori González, Nicolás González</div>
+            <div class='k'>Backup</div><div class='v'>—</div>
+            <div class='k'>Cliente</div><div class='v'>JD y VPF</div>
+            <div class='k'>Frecuencia</div><div class='v'>2 o 3 veces al año</div>
+            
+          </div>
+          <div class='actions'><div class='small'>Input: Modelos financieros filiales + esc macro + Wacc + Bloomberg +Informes de analistas</div></div>
+        </div>
+        </div>
+    </section>
+    
+
+    <section class='section'>
+      <div class='section-head'>
+        <div>
+          <h2>WACC (Valoración y Nuevos negocios)</h2>
+          <div class='under'>Negocios/Procesos incluidos: —</div>
+        </div>
+        <div class='count'>2 productos</div>
+      </div>
+      <div class='cards'>
+        <div class='card'>
+          <h3>Wacc</h3>
+          <div class='meta'><span class='badge'>OK</span><span class='badge navy'>WACC (Valoración y Nuevos negocios)</span></div>
+          <div class='kv'>
+            <div class='k'>Dueño</div><div class='v'>Nicolás González</div>
+            <div class='k'>Backup</div><div class='v'>Juan Pablo Muñoz</div>
+            <div class='k'>Cliente</div><div class='v'> DPEF, VPF, áreas corporativas</div>
+            <div class='k'>Frecuencia</div><div class='v'>1 vez al año</div>
+            
+          </div>
+          <div class='actions'><div class='small'>Input: Bloomberg+Jp morgan+ Damodaran + Kd empresas + Otras fuentes (Internet)+ modelos financieros filiales</div></div>
+        </div>
+        
+        <div class='card'>
+          <h3>Wacc Nuevos negocios</h3>
+          <div class='meta'><span class='badge'>OK</span><span class='badge navy'>WACC (Valoración y Nuevos negocios)</span></div>
+          <div class='kv'>
+            <div class='k'>Dueño</div><div class='v'>Nicolás González</div>
+            <div class='k'>Backup</div><div class='v'>Juan Pablo Muñoz</div>
+            <div class='k'>Cliente</div><div class='v'> Comité de nuevos negocios</div>
+            <div class='k'>Frecuencia</div><div class='v'>A demanda</div>
+            
+          </div>
+          <div class='actions'><div class='small'>Input: Bloomberg+Jp morgan+ Damodaran + Kd empresas + Otras fuentes (Internet)+ modelos financieros filiales</div></div>
+        </div>
+        </div>
+    </section>
+    
+          
+<div class='glossary'>
+  <h3>Glosario</h3>
+  <ul>
+    <li><strong>Macroproceso / Proceso dueño:</strong> agrupación a alto nivel bajo la cual se administra cada producto.</li>
+    <li><strong>Negocio / Proceso (detallado):</strong> actividades específicas incluidas dentro de cada macroproceso.</li>
+    <li><strong>Dueño (Líder):</strong> responsable principal del producto.</li>
+    <li><strong>Backup / Apoyo:</strong> soporte y continuidad operacional.</li>
+    <li><strong>Estado:</strong> <em>OK</em> = tiene macroproceso/proceso y al menos un líder definido. <em>Pendiente</em> = tiene macroproceso/proceso, pero falta el líder.</li>
+    <li><strong>Input (insumos):</strong> si menciona otro producto, se dibuja una flecha en el mapa.</li>
+    <li><strong>Filial/País:</strong> si el macroproceso tiene distribución por país en la matriz, o existe un override a nivel de producto, se mostrará bajo la Frecuencia dentro de cada tarjeta.</li>
+  </ul>
+</div>
+
+        </div>
+        <div class='panel' id='panel2'>
+          <div class='map-wrap'>
+            <svg xmlns='http://www.w3.org/2000/svg' width='100%' viewBox='0 0 2180 2696' role='img' aria-label='Mapa de productos DPEF estilo BPMN'>
+<defs>
+<marker id='arrow' markerWidth='10' markerHeight='10' refX='9' refY='3' orient='auto' markerUnits='strokeWidth'><path d='M0,0 L10,3 L0,6 z' fill='rgba(3,47,129,.55)'/></marker>
+<linearGradient id='topBar' x1='0' x2='1'><stop offset='0' stop-color='#009DFC'/><stop offset='.5' stop-color='#032F81'/><stop offset='1' stop-color='#FE5000'/></linearGradient>
+<filter id='shadow' x='-20%' y='-20%' width='140%' height='140%'><feDropShadow dx='0' dy='6' stdDeviation='8' flood-color='rgba(3,47,129,.20)'/></filter>
+</defs>
+<rect x='0' y='0' width='2180' height='2696' fill='white'/>
+<rect x='60' y='86' width='2060' height='130' rx='16' fill='rgba(0,157,252,.03)' stroke='rgba(3,47,129,.20)' stroke-dasharray='6 5'/>
+<rect x='60' y='86' width='2060' height='28' rx='16' fill='rgba(3,47,129,.06)'/>
+<text x='74' y='105' font-family='system-ui' font-size='12.5' font-weight='700' fill='#032F81'>Análisis de riesgo EAR</text>
+<rect x='60' y='234' width='2060' height='130' rx='16' fill='rgba(0,157,252,.03)' stroke='rgba(3,47,129,.20)' stroke-dasharray='6 5'/>
+<rect x='60' y='234' width='2060' height='28' rx='16' fill='rgba(3,47,129,.06)'/>
+<text x='74' y='253' font-family='system-ui' font-size='12.5' font-weight='700' fill='#032F81'>CAPEX</text>
+<rect x='60' y='382' width='2060' height='130' rx='16' fill='rgba(0,157,252,.03)' stroke='rgba(3,47,129,.20)' stroke-dasharray='6 5'/>
+<rect x='60' y='382' width='2060' height='28' rx='16' fill='rgba(3,47,129,.06)'/>
+<text x='74' y='401' font-family='system-ui' font-size='12.5' font-weight='700' fill='#032F81'>Escenario Macro</text>
+<rect x='60' y='530' width='2060' height='196' rx='16' fill='rgba(0,157,252,.03)' stroke='rgba(3,47,129,.20)' stroke-dasharray='6 5'/>
+<rect x='60' y='530' width='2060' height='28' rx='16' fill='rgba(3,47,129,.06)'/>
+<text x='74' y='549' font-family='system-ui' font-size='12.5' font-weight='700' fill='#032F81'>Evaluaciones Ex Post</text>
+<text x='74' y='566' font-family='system-ui' font-size='11' fill='rgba(11,15,20,.7)'>Incluye: De UPMEs, De empresas, De proyectos (consolidación)</text>
+<rect x='60' y='744' width='2060' height='130' rx='16' fill='rgba(0,157,252,.03)' stroke='rgba(3,47,129,.20)' stroke-dasharray='6 5'/>
+<rect x='60' y='744' width='2060' height='28' rx='16' fill='rgba(3,47,129,.06)'/>
+<text x='74' y='763' font-family='system-ui' font-size='12.5' font-weight='700' fill='#032F81'>Flujo de caja - Indicadores de liquidez</text>
+<rect x='60' y='892' width='2060' height='130' rx='16' fill='rgba(0,157,252,.03)' stroke='rgba(3,47,129,.20)' stroke-dasharray='6 5'/>
+<rect x='60' y='892' width='2060' height='28' rx='16' fill='rgba(3,47,129,.06)'/>
+<text x='74' y='911' font-family='system-ui' font-size='12.5' font-weight='700' fill='#032F81'>Ind. fros compensación variable</text>
+<rect x='60' y='1040' width='2060' height='130' rx='16' fill='rgba(0,157,252,.03)' stroke='rgba(3,47,129,.20)' stroke-dasharray='6 5'/>
+<rect x='60' y='1040' width='2060' height='28' rx='16' fill='rgba(3,47,129,.06)'/>
+<text x='74' y='1059' font-family='system-ui' font-size='12.5' font-weight='700' fill='#032F81'>Modelo de proyecciones ISA</text>
+<rect x='60' y='1188' width='2060' height='262' rx='16' fill='rgba(0,157,252,.03)' stroke='rgba(3,47,129,.20)' stroke-dasharray='6 5'/>
+<rect x='60' y='1188' width='2060' height='28' rx='16' fill='rgba(3,47,129,.06)'/>
+<text x='74' y='1207' font-family='system-ui' font-size='12.5' font-weight='700' fill='#032F81'>Modelo de proyecciones consolidado</text>
+<text x='74' y='1224' font-family='system-ui' font-size='11' fill='rgba(11,15,20,.7)'>Incluye: Actualización y consolidación (Excel), Digitalización</text>
+<rect x='60' y='1468' width='2060' height='130' rx='16' fill='rgba(0,157,252,.03)' stroke='rgba(3,47,129,.20)' stroke-dasharray='6 5'/>
+<rect x='60' y='1468' width='2060' height='28' rx='16' fill='rgba(3,47,129,.06)'/>
+<text x='74' y='1487' font-family='system-ui' font-size='12.5' font-weight='700' fill='#032F81'>Plan Financiero</text>
+<text x='74' y='1504' font-family='system-ui' font-size='11' fill='rgba(11,15,20,.7)'>Incluye: Consolidación BPC, Consolidación y PPT, Lineamientos, Validación / Coordinación</text>
+<rect x='60' y='1616' width='2060' height='130' rx='16' fill='rgba(0,157,252,.03)' stroke='rgba(3,47,129,.20)' stroke-dasharray='6 5'/>
+<rect x='60' y='1616' width='2060' height='28' rx='16' fill='rgba(3,47,129,.06)'/>
+<text x='74' y='1635' font-family='system-ui' font-size='12.5' font-weight='700' fill='#032F81'>Propuesta distribución dividendos</text>
+<rect x='60' y='1764' width='2060' height='196' rx='16' fill='rgba(0,157,252,.03)' stroke='rgba(3,47,129,.20)' stroke-dasharray='6 5'/>
+<rect x='60' y='1764' width='2060' height='28' rx='16' fill='rgba(3,47,129,.06)'/>
+<text x='74' y='1783' font-family='system-ui' font-size='12.5' font-weight='700' fill='#032F81'>Rolling Forecast</text>
+<text x='74' y='1800' font-family='system-ui' font-size='11' fill='rgba(11,15,20,.7)'>Incluye: Consolidación BPC, Validación / Coordinación</text>
+<rect x='60' y='1978' width='2060' height='130' rx='16' fill='rgba(0,157,252,.03)' stroke='rgba(3,47,129,.20)' stroke-dasharray='6 5'/>
+<rect x='60' y='1978' width='2060' height='28' rx='16' fill='rgba(3,47,129,.06)'/>
+<text x='74' y='1997' font-family='system-ui' font-size='12.5' font-weight='700' fill='#032F81'>SOX (Presupuesto)</text>
+<rect x='60' y='2126' width='2060' height='130' rx='16' fill='rgba(0,157,252,.03)' stroke='rgba(3,47,129,.20)' stroke-dasharray='6 5'/>
+<rect x='60' y='2126' width='2060' height='28' rx='16' fill='rgba(3,47,129,.06)'/>
+<text x='74' y='2145' font-family='system-ui' font-size='12.5' font-weight='700' fill='#032F81'>Seguimiento financiero filiales</text>
+<text x='74' y='2162' font-family='system-ui' font-size='11' fill='rgba(11,15,20,.7)'>Incluye: Energía, Telecomunicaciones, Varios, Vías</text>
+<rect x='60' y='2274' width='2060' height='130' rx='16' fill='rgba(0,157,252,.03)' stroke='rgba(3,47,129,.20)' stroke-dasharray='6 5'/>
+<rect x='60' y='2274' width='2060' height='28' rx='16' fill='rgba(3,47,129,.06)'/>
+<text x='74' y='2293' font-family='system-ui' font-size='12.5' font-weight='700' fill='#032F81'>Valoración / Deterioro (Incluye coordinación temas SOX)</text>
+<rect x='60' y='2422' width='2060' height='196' rx='16' fill='rgba(0,157,252,.03)' stroke='rgba(3,47,129,.20)' stroke-dasharray='6 5'/>
+<rect x='60' y='2422' width='2060' height='28' rx='16' fill='rgba(3,47,129,.06)'/>
+<text x='74' y='2441' font-family='system-ui' font-size='12.5' font-weight='700' fill='#032F81'>WACC (Valoración y Nuevos negocios)</text>
+<path d='M 800.0,1546.0 C 870.0,1546.0 850.0,1842.0 920.0,1842.0' stroke='rgba(3,47,129,.40)' stroke-width='1.3' fill='none' marker-end='url(#arrow)'/>
+<path d='M 1160.0,1332.0 C 1230.0,1332.0 1570.0,1694.0 1640.0,1694.0' stroke='rgba(3,47,129,.40)' stroke-width='1.3' fill='none' marker-end='url(#arrow)'/>
+<path d='M 440.0,2566.0 C 510.0,2566.0 490.0,2352.0 560.0,2352.0' stroke='rgba(3,47,129,.40)' stroke-width='1.3' fill='none' marker-end='url(#arrow)'/>
+<path d='M 440.0,460.0 C 510.0,460.0 490.0,674.0 560.0,674.0' stroke='rgba(3,47,129,.40)' stroke-width='1.3' fill='none' marker-end='url(#arrow)'/>
+<path d='M 1160.0,1332.0 C 1230.0,1332.0 1570.0,822.0 1640.0,822.0' stroke='rgba(3,47,129,.40)' stroke-width='1.3' fill='none' marker-end='url(#arrow)'/>
+<path d='M 440.0,1118.0 C 510.0,1118.0 1570.0,1908.0 1640.0,1908.0' stroke='rgba(3,47,129,.40)' stroke-width='1.3' fill='none' marker-end='url(#arrow)'/>
+<path d='M 800.0,1546.0 C 870.0,1546.0 1570.0,1908.0 1640.0,1908.0' stroke='rgba(3,47,129,.40)' stroke-width='1.3' fill='none' marker-end='url(#arrow)'/>
+<path d='M 800.0,1546.0 C 870.0,1546.0 1570.0,970.0 1640.0,970.0' stroke='rgba(3,47,129,.40)' stroke-width='1.3' fill='none' marker-end='url(#arrow)'/>
+<path d='M 440.0,2500.0 C 510.0,2500.0 490.0,674.0 560.0,674.0' stroke='rgba(3,47,129,.40)' stroke-width='1.3' fill='none' marker-end='url(#arrow)'/>
+<path d='M 800.0,1266.0 C 870.0,1266.0 1210.0,1398.0 1280.0,1398.0' stroke='rgba(3,47,129,.40)' stroke-width='1.3' fill='none' marker-end='url(#arrow)'/>
+<path d='M 440.0,460.0 C 510.0,460.0 490.0,164.0 560.0,164.0' stroke='rgba(3,47,129,.40)' stroke-width='1.3' fill='none' marker-end='url(#arrow)'/>
+<path d='M 1160.0,1332.0 C 1230.0,1332.0 1210.0,1398.0 1280.0,1398.0' stroke='rgba(3,47,129,.40)' stroke-width='1.3' fill='none' marker-end='url(#arrow)'/>
+<path d='M 440.0,1118.0 C 510.0,1118.0 1570.0,1694.0 1640.0,1694.0' stroke='rgba(3,47,129,.40)' stroke-width='1.3' fill='none' marker-end='url(#arrow)'/>
+<path d='M 440.0,2566.0 C 510.0,2566.0 490.0,674.0 560.0,674.0' stroke='rgba(3,47,129,.40)' stroke-width='1.3' fill='none' marker-end='url(#arrow)'/>
+<path d='M 1520.0,1398.0 C 1590.0,1398.0 1570.0,1908.0 1640.0,1908.0' stroke='rgba(3,47,129,.40)' stroke-width='1.3' fill='none' marker-end='url(#arrow)'/>
+<path d='M 800.0,1546.0 C 870.0,1546.0 1570.0,1694.0 1640.0,1694.0' stroke='rgba(3,47,129,.40)' stroke-width='1.3' fill='none' marker-end='url(#arrow)'/>
+<path d='M 1520.0,1398.0 C 1590.0,1398.0 1570.0,970.0 1640.0,970.0' stroke='rgba(3,47,129,.40)' stroke-width='1.3' fill='none' marker-end='url(#arrow)'/>
+<path d='M 440.0,460.0 C 510.0,460.0 490.0,608.0 560.0,608.0' stroke='rgba(3,47,129,.40)' stroke-width='1.3' fill='none' marker-end='url(#arrow)'/>
+<path d='M 440.0,1118.0 C 510.0,1118.0 490.0,1546.0 560.0,1546.0' stroke='rgba(3,47,129,.40)' stroke-width='1.3' fill='none' marker-end='url(#arrow)'/>
+<path d='M 440.0,460.0 C 510.0,460.0 490.0,1266.0 560.0,1266.0' stroke='rgba(3,47,129,.40)' stroke-width='1.3' fill='none' marker-end='url(#arrow)'/>
+<path d='M 440.0,1118.0 C 510.0,1118.0 850.0,312.0 920.0,312.0' stroke='rgba(3,47,129,.40)' stroke-width='1.3' fill='none' marker-end='url(#arrow)'/>
+<path d='M 800.0,1546.0 C 870.0,1546.0 1570.0,822.0 1640.0,822.0' stroke='rgba(3,47,129,.40)' stroke-width='1.3' fill='none' marker-end='url(#arrow)'/>
+<path d='M 440.0,460.0 C 510.0,460.0 490.0,2352.0 560.0,2352.0' stroke='rgba(3,47,129,.40)' stroke-width='1.3' fill='none' marker-end='url(#arrow)'/>
+<path d='M 800.0,1266.0 C 870.0,1266.0 1570.0,1908.0 1640.0,1908.0' stroke='rgba(3,47,129,.40)' stroke-width='1.3' fill='none' marker-end='url(#arrow)'/>
+<path d='M 800.0,1546.0 C 870.0,1546.0 850.0,312.0 920.0,312.0' stroke='rgba(3,47,129,.40)' stroke-width='1.3' fill='none' marker-end='url(#arrow)'/>
+<path d='M 800.0,1266.0 C 870.0,1266.0 1570.0,970.0 1640.0,970.0' stroke='rgba(3,47,129,.40)' stroke-width='1.3' fill='none' marker-end='url(#arrow)'/>
+<path d='M 440.0,2500.0 C 510.0,2500.0 490.0,608.0 560.0,608.0' stroke='rgba(3,47,129,.40)' stroke-width='1.3' fill='none' marker-end='url(#arrow)'/>
+<path d='M 1160.0,1332.0 C 1230.0,1332.0 1570.0,1908.0 1640.0,1908.0' stroke='rgba(3,47,129,.40)' stroke-width='1.3' fill='none' marker-end='url(#arrow)'/>
+<path d='M 1160.0,1332.0 C 1230.0,1332.0 1570.0,970.0 1640.0,970.0' stroke='rgba(3,47,129,.40)' stroke-width='1.3' fill='none' marker-end='url(#arrow)'/>
+<path d='M 440.0,1118.0 C 510.0,1118.0 850.0,1332.0 920.0,1332.0' stroke='rgba(3,47,129,.40)' stroke-width='1.3' fill='none' marker-end='url(#arrow)'/>
+<path d='M 1520.0,1398.0 C 1590.0,1398.0 1570.0,1694.0 1640.0,1694.0' stroke='rgba(3,47,129,.40)' stroke-width='1.3' fill='none' marker-end='url(#arrow)'/>
+<path d='M 440.0,1118.0 C 510.0,1118.0 1210.0,1398.0 1280.0,1398.0' stroke='rgba(3,47,129,.40)' stroke-width='1.3' fill='none' marker-end='url(#arrow)'/>
+<path d='M 1520.0,1398.0 C 1590.0,1398.0 1570.0,822.0 1640.0,822.0' stroke='rgba(3,47,129,.40)' stroke-width='1.3' fill='none' marker-end='url(#arrow)'/>
+<path d='M 440.0,2500.0 C 510.0,2500.0 490.0,2352.0 560.0,2352.0' stroke='rgba(3,47,129,.40)' stroke-width='1.3' fill='none' marker-end='url(#arrow)'/>
+<path d='M 800.0,1546.0 C 870.0,1546.0 1210.0,1398.0 1280.0,1398.0' stroke='rgba(3,47,129,.40)' stroke-width='1.3' fill='none' marker-end='url(#arrow)'/>
+<path d='M 800.0,1546.0 C 870.0,1546.0 850.0,1332.0 920.0,1332.0' stroke='rgba(3,47,129,.40)' stroke-width='1.3' fill='none' marker-end='url(#arrow)'/>
+<path d='M 440.0,460.0 C 510.0,460.0 850.0,1842.0 920.0,1842.0' stroke='rgba(3,47,129,.40)' stroke-width='1.3' fill='none' marker-end='url(#arrow)'/>
+<path d='M 800.0,1266.0 C 870.0,1266.0 1570.0,1694.0 1640.0,1694.0' stroke='rgba(3,47,129,.40)' stroke-width='1.3' fill='none' marker-end='url(#arrow)'/>
+<path d='M 800.0,1266.0 C 870.0,1266.0 1570.0,822.0 1640.0,822.0' stroke='rgba(3,47,129,.40)' stroke-width='1.3' fill='none' marker-end='url(#arrow)'/>
+<path d='M 440.0,2566.0 C 510.0,2566.0 490.0,608.0 560.0,608.0' stroke='rgba(3,47,129,.40)' stroke-width='1.3' fill='none' marker-end='url(#arrow)'/>
+<g filter='url(#shadow)'>
+<rect x='560' y='140' width='240' height='48' rx='12' fill='white' stroke='rgba(3,47,129,.18)'/>
+<rect x='560' y='140' width='240' height='6' rx='12' fill='url(#topBar)'/>
+<text x='572' y='166' font-family='system-ui' font-size='11.8' font-weight='700' fill='#0B0F14'>EaR</text>
+</g>
+<g filter='url(#shadow)'>
+<rect x='920' y='288' width='240' height='48' rx='12' fill='white' stroke='rgba(3,47,129,.18)'/>
+<rect x='920' y='288' width='240' height='6' rx='12' fill='url(#topBar)'/>
+<text x='932' y='314' font-family='system-ui' font-size='11.8' font-weight='700' fill='#0B0F14'>Capex (histórico y proyectado)</text>
+</g>
+<g filter='url(#shadow)'>
+<rect x='200' y='436' width='240' height='48' rx='12' fill='white' stroke='rgba(3,47,129,.18)'/>
+<rect x='200' y='436' width='240' height='6' rx='12' fill='url(#topBar)'/>
+<text x='212' y='462' font-family='system-ui' font-size='11.8' font-weight='700' fill='#0B0F14'>Esc Macro</text>
+</g>
+<g filter='url(#shadow)'>
+<rect x='560' y='584' width='240' height='48' rx='12' fill='white' stroke='rgba(3,47,129,.18)'/>
+<rect x='560' y='584' width='240' height='6' rx='12' fill='url(#topBar)'/>
+<text x='572' y='610' font-family='system-ui' font-size='11.8' font-weight='700' fill='#0B0F14'>Ex post de empresas</text>
+</g>
+<g filter='url(#shadow)'>
+<rect x='560' y='650' width='240' height='48' rx='12' fill='white' stroke='rgba(3,47,129,.18)'/>
+<rect x='560' y='650' width='240' height='6' rx='12' fill='url(#topBar)'/>
+<text x='572' y='676' font-family='system-ui' font-size='11.8' font-weight='700' fill='#0B0F14'>Ex post de proyectos</text>
+</g>
+<g filter='url(#shadow)'>
+<rect x='1640' y='798' width='240' height='48' rx='12' fill='white' stroke='rgba(3,47,129,.18)'/>
+<rect x='1640' y='798' width='240' height='6' rx='12' fill='url(#topBar)'/>
+<text x='1652' y='824' font-family='system-ui' font-size='11.8' font-weight='700' fill='#0B0F14'>Flujo de caja operativo</text>
+</g>
+<g filter='url(#shadow)'>
+<rect x='1640' y='946' width='240' height='48' rx='12' fill='white' stroke='rgba(3,47,129,.18)'/>
+<rect x='1640' y='946' width='240' height='6' rx='12' fill='url(#topBar)'/>
+<text x='1652' y='972' font-family='system-ui' font-size='11.8' font-weight='700' fill='#0B0F14'>Cálculo y evaluación de</text>
+<text x='1652' y='988' font-family='system-ui' font-size='11.3' fill='#0B0F14' opacity='.9'>indicadores</text>
+</g>
+<g filter='url(#shadow)'>
+<rect x='200' y='1094' width='240' height='48' rx='12' fill='white' stroke='rgba(3,47,129,.18)'/>
+<rect x='200' y='1094' width='240' height='6' rx='12' fill='url(#topBar)'/>
+<text x='212' y='1120' font-family='system-ui' font-size='11.8' font-weight='700' fill='#0B0F14'>Modelo proyecciones de ISA (M</text>
+<text x='212' y='1136' font-family='system-ui' font-size='11.3' fill='#0B0F14' opacity='.9'>proy ISA)</text>
+</g>
+<g filter='url(#shadow)'>
+<rect x='560' y='1242' width='240' height='48' rx='12' fill='white' stroke='rgba(3,47,129,.18)'/>
+<rect x='560' y='1242' width='240' height='6' rx='12' fill='url(#topBar)'/>
+<text x='572' y='1268' font-family='system-ui' font-size='11.8' font-weight='700' fill='#0B0F14'>Presupuesto consolidado en BPC</text>
+</g>
+<g filter='url(#shadow)'>
+<rect x='920' y='1308' width='240' height='48' rx='12' fill='white' stroke='rgba(3,47,129,.18)'/>
+<rect x='920' y='1308' width='240' height='6' rx='12' fill='url(#topBar)'/>
+<text x='932' y='1334' font-family='system-ui' font-size='11.8' font-weight='700' fill='#0B0F14'>Modelo de proyecciones</text>
+<text x='932' y='1350' font-family='system-ui' font-size='11.3' fill='#0B0F14' opacity='.9'>consolidado (consolidado)</text>
+</g>
+<g filter='url(#shadow)'>
+<rect x='1280' y='1374' width='240' height='48' rx='12' fill='white' stroke='rgba(3,47,129,.18)'/>
+<rect x='1280' y='1374' width='240' height='6' rx='12' fill='url(#topBar)'/>
+<text x='1292' y='1400' font-family='system-ui' font-size='11.8' font-weight='700' fill='#0B0F14'>Seguimiento gasto AOM y por</text>
+<text x='1292' y='1416' font-family='system-ui' font-size='11.3' fill='#0B0F14' opacity='.9'>Consolidado empresas</text>
+</g>
+<g filter='url(#shadow)'>
+<rect x='560' y='1522' width='240' height='48' rx='12' fill='white' stroke='rgba(3,47,129,.18)'/>
+<rect x='560' y='1522' width='240' height='6' rx='12' fill='url(#topBar)'/>
+<text x='572' y='1548' font-family='system-ui' font-size='11.8' font-weight='700' fill='#0B0F14'>Plan financiero consolidado</text>
+<text x='572' y='1564' font-family='system-ui' font-size='11.3' fill='#0B0F14' opacity='.9'>(PFC)</text>
+</g>
+<g filter='url(#shadow)'>
+<rect x='1640' y='1670' width='240' height='48' rx='12' fill='white' stroke='rgba(3,47,129,.18)'/>
+<rect x='1640' y='1670' width='240' height='6' rx='12' fill='url(#topBar)'/>
+<text x='1652' y='1696' font-family='system-ui' font-size='11.8' font-weight='700' fill='#0B0F14'>Propuesta de reparto de</text>
+<text x='1652' y='1712' font-family='system-ui' font-size='11.3' fill='#0B0F14' opacity='.9'>dividendos</text>
+</g>
+<g filter='url(#shadow)'>
+<rect x='920' y='1818' width='240' height='48' rx='12' fill='white' stroke='rgba(3,47,129,.18)'/>
+<rect x='920' y='1818' width='240' height='6' rx='12' fill='url(#topBar)'/>
+<text x='932' y='1844' font-family='system-ui' font-size='11.8' font-weight='700' fill='#0B0F14'>Rolling forecast en BPC</text>
+</g>
+<g filter='url(#shadow)'>
+<rect x='1640' y='1884' width='240' height='48' rx='12' fill='white' stroke='rgba(3,47,129,.18)'/>
+<rect x='1640' y='1884' width='240' height='6' rx='12' fill='url(#topBar)'/>
+<text x='1652' y='1910' font-family='system-ui' font-size='11.8' font-weight='700' fill='#0B0F14'>Rolling forecast Excel</text>
+</g>
+<g filter='url(#shadow)'>
+<rect x='200' y='2032' width='240' height='48' rx='12' fill='white' stroke='rgba(3,47,129,.18)'/>
+<rect x='200' y='2032' width='240' height='6' rx='12' fill='url(#topBar)'/>
+<text x='212' y='2058' font-family='system-ui' font-size='11.8' font-weight='700' fill='#0B0F14'>Presupuesto individual ISA en</text>
+<text x='212' y='2074' font-family='system-ui' font-size='11.3' fill='#0B0F14' opacity='.9'>BPC</text>
+</g>
+<g filter='url(#shadow)'>
+<rect x='200' y='2180' width='240' height='48' rx='12' fill='white' stroke='rgba(3,47,129,.18)'/>
+<rect x='200' y='2180' width='240' height='6' rx='12' fill='url(#topBar)'/>
+<text x='212' y='2206' font-family='system-ui' font-size='11.8' font-weight='700' fill='#0B0F14'>Seguimiento financiero</text>
+<text x='212' y='2222' font-family='system-ui' font-size='11.3' fill='#0B0F14' opacity='.9'>filiales</text>
+</g>
+<g filter='url(#shadow)'>
+<rect x='560' y='2328' width='240' height='48' rx='12' fill='white' stroke='rgba(3,47,129,.18)'/>
+<rect x='560' y='2328' width='240' height='6' rx='12' fill='url(#topBar)'/>
+<text x='572' y='2354' font-family='system-ui' font-size='11.8' font-weight='700' fill='#0B0F14'>Valoración ISA</text>
+</g>
+<g filter='url(#shadow)'>
+<rect x='200' y='2476' width='240' height='48' rx='12' fill='white' stroke='rgba(3,47,129,.18)'/>
+<rect x='200' y='2476' width='240' height='6' rx='12' fill='url(#topBar)'/>
+<text x='212' y='2502' font-family='system-ui' font-size='11.8' font-weight='700' fill='#0B0F14'>Wacc</text>
+</g>
+<g filter='url(#shadow)'>
+<rect x='200' y='2542' width='240' height='48' rx='12' fill='white' stroke='rgba(3,47,129,.18)'/>
+<rect x='200' y='2542' width='240' height='6' rx='12' fill='url(#topBar)'/>
+<text x='212' y='2568' font-family='system-ui' font-size='11.8' font-weight='700' fill='#0B0F14'>Wacc Nuevos negocios</text>
+</g>
+</svg>
+          </div>
+          <p class='note'>El mapa muestra conexiones entre productos (a partir de los insumos declarados) y los agrupa por macroproceso. Se ocultaron Dueño/Backup para priorizar la lectura de flujos.</p>
+          
+<div class='glossary'>
+  <h3>Glosario</h3>
+  <ul>
+    <li><strong>Macroproceso / Proceso dueño:</strong> agrupación a alto nivel bajo la cual se administra cada producto.</li>
+    <li><strong>Negocio / Proceso (detallado):</strong> actividades específicas incluidas dentro de cada macroproceso.</li>
+    <li><strong>Dueño (Líder):</strong> responsable principal del producto.</li>
+    <li><strong>Backup / Apoyo:</strong> soporte y continuidad operacional.</li>
+    <li><strong>Estado:</strong> <em>OK</em> = tiene macroproceso/proceso y al menos un líder definido. <em>Pendiente</em> = tiene macroproceso/proceso, pero falta el líder.</li>
+    <li><strong>Input (insumos):</strong> si menciona otro producto, se dibuja una flecha en el mapa.</li>
+    <li><strong>Filial/País:</strong> si el macroproceso tiene distribución por país en la matriz, o existe un override a nivel de producto, se mostrará bajo la Frecuencia dentro de cada tarjeta.</li>
+  </ul>
+</div>
+
+        </div>
+      </div>
+    </div>
+  </header>
+</div>
+
+<script>
+(function(){
+  const $ = (sel, ctx=document) => ctx.querySelector(sel);
+  const $$ = (sel, ctx=document) => Array.from(ctx.querySelectorAll(sel));
+
+  const panel = document.getElementById('panel1');
+  if(!panel) return;
+
+  const inputs = {
+    q: $('#q'),
+    macro: $('#macro'),
+    owner: $('#owner'),
+    client: $('#client'),
+    freq: $('#freq'),
+    country: $('#country'),
+    hideEmpty: $('#hideEmptySections')
+  };
+  const resultCount = $('#resultCount');
+
+  // Helper: normalize text
+  const norm = s => (s || '').toString().toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'').trim();
+
+  // Index cards extracting metadata from DOM
+  const sections = $$('.section', panel);
+  const allCards = [];
+  const sets = {macro:new Set(), owner:new Set(), client:new Set(), freq:new Set(), country:new Set()};
+
+  sections.forEach(section => {
+    const macro = $('h2', section)?.textContent?.trim() || '';
+    const cards = $$('.card', section);
+    cards.forEach(card => {
+      const title = $('h3', card)?.textContent?.trim() || '';
+      const kv = $$('.kv .k', card).map((kEl, i) => {
+        const key = kEl.textContent.trim().replace(/:$/,'');
+        const val = $$('.kv .v', card)[i]?.textContent?.trim() || '';
+        return [key, val];
+      });
+      const get = (label) => kv.find(([k]) => norm(k) === norm(label))?.[1] || '';
+
+      const owner = get('Dueño');
+      const backup = get('Backup');
+      const client = get('Cliente');
+      const freq = get('Frecuencia');
+      const country = get('Filial/País');
+      const inputsText = $('.actions .small', card)?.textContent?.replace(/^Input:\s*/,'').trim() || '';
+
+      const meta = {macro, title, owner, backup, client, freq, country, inputsText};
+      card.dataset.macro = macro;
+      card.dataset.title = title;
+      card.dataset.owner = owner;
+      card.dataset.client = client;
+      card.dataset.freq = freq;
+      card.dataset.country = country;
+      card.dataset.inputs = inputsText;
+
+      // Collect distinct values (split by commas)
+      const splitAdd = (s, set) => s.split(/,|\n|·|•|\u2022/).map(x=>x.trim()).filter(Boolean).forEach(v=> set.add(v));
+      sets.macro.add(macro);
+      splitAdd(owner, sets.owner);
+      splitAdd(client, sets.client);
+      splitAdd(freq, sets.freq);
+      splitAdd(country, sets.country);
+
+      allCards.push(card);
+    });
+  });
+
+  // Populate selects (sorted, keep 'Todos' first)
+  const fillSelect = (sel, values) => {
+    const frag = document.createDocumentFragment();
+    [...values].filter(Boolean).sort((a,b)=> a.localeCompare(b)).forEach(v => {
+      const opt = document.createElement('option');
+      opt.value = v; opt.textContent = v; frag.appendChild(opt);
+    });
+    sel.appendChild(frag);
+  };
+  fillSelect(inputs.macro, sets.macro);
+  fillSelect(inputs.owner, sets.owner);
+  fillSelect(inputs.client, sets.client);
+  fillSelect(inputs.freq, sets.freq);
+  fillSelect(inputs.country, sets.country);
+
+  // Filtering function
+  function applyFilters(){
+    const q = norm(inputs.q.value);
+    const f = {
+      macro: norm(inputs.macro.value),
+      owner: norm(inputs.owner.value),
+      client: norm(inputs.client.value),
+      freq: norm(inputs.freq.value),
+      country: norm(inputs.country.value)
+    };
+
+    // Clear previous highlights
+    $$('.highlight', panel).forEach(el => {
+      el.outerHTML = el.textContent;
+    });
+
+    let visibleCount = 0;
+    allCards.forEach(card => {
+      const data = {
+        macro: norm(card.dataset.macro),
+        owner: norm(card.dataset.owner),
+        client: norm(card.dataset.client),
+        freq: norm(card.dataset.freq),
+        country: norm(card.dataset.country),
+        title: norm(card.dataset.title),
+        inputs: norm(card.dataset.inputs)
+      };
+
+      // Keyword matches any field
+      const pool = [data.title, data.owner, data.client, data.country, data.freq, data.inputs, data.macro].join(' ');
+      const matchQ = !q || pool.includes(q);
+      const matchMacro = !f.macro || data.macro === f.macro;
+      const matchOwner = !f.owner || data.owner.split(/,\s*/).includes(f.owner);
+      const matchClient = !f.client || data.client.split(/,\s*/).includes(f.client);
+      const matchFreq = !f.freq || data.freq === f.freq;
+      const matchCountry = !f.country || data.country.split(/,\s*/).includes(f.country);
+
+      const ok = matchQ && matchMacro && matchOwner && matchClient && matchFreq && matchCountry;
+      card.style.display = ok ? '' : 'none';
+      if(ok) visibleCount++;
+
+      // Basic highlight of title when text search is active
+      if(ok && q){
+        const h3 = $('h3', card);
+        const t = h3.textContent;
+        const idx = norm(t).indexOf(q);
+        if(idx >= 0){
+          const before = t.slice(0, idx);
+          const mid = t.slice(idx, idx+q.length);
+          const after = t.slice(idx+q.length);
+          h3.innerHTML = `${before}<mark class="highlight">${mid}</mark>${after}`;
+        }
+      }
+    });
+
+    // Hide sections without visible cards
+    sections.forEach(section => {
+      const hasVisible = $$('.card', section).some(c => c.style.display !== 'none');
+      section.classList.toggle('hidden-by-filter', inputs.hideEmpty.checked && !hasVisible);
+    });
+
+    resultCount.textContent = visibleCount ? `${visibleCount} producto(s) visibles` : 'Sin resultados';
+  }
+
+  // Events
+  ['input','change'].forEach(ev => {
+    inputs.q.addEventListener(ev, applyFilters);
+    inputs.macro.addEventListener(ev, applyFilters);
+    inputs.owner.addEventListener(ev, applyFilters);
+    inputs.client.addEventListener(ev, applyFilters);
+    inputs.freq.addEventListener(ev, applyFilters);
+    inputs.country.addEventListener(ev, applyFilters);
+    inputs.hideEmpty.addEventListener(ev, applyFilters);
+  });
+
+  $('#clearFilters').addEventListener('click', () => {
+    inputs.q.value = '';
+    [inputs.macro, inputs.owner, inputs.client, inputs.freq, inputs.country].forEach(sel => sel.selectedIndex = 0);
+    applyFilters();
+    inputs.q.focus();
+  });
+
+  // First run
+  applyFilters();
+})();
+</script>
+
+</body>
+</html>
